@@ -15,7 +15,7 @@ body{margin:0;background:var(--fundo);color:var(--tinta);font:18px/1.55 "Segoe U
 img{max-width:100%;display:block}
 .capa{background:radial-gradient(circle at 15% 0,#1a4840,#123630 65%);color:#f5f7f6;padding:72px 24px 0;overflow:hidden}
 .capa-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:end}
-.selo{display:inline-block;background:var(--amarelo);color:#123630;font-weight:800;padding:5px 14px;border-radius:8px;font-size:15px;letter-spacing:.02em}
+.selo{display:inline-block;background:var(--amarelo);color:#123630;font-weight:800;padding:5px 14px;border-radius:8px;font-size:15px;letter-spacing:0}
 .capa h1{font-size:clamp(46px,7vw,84px);line-height:1;margin:18px 0 16px}
 .capa p{color:#c4d6d0;font-size:21px;max-width:520px}
 .capa .aviso{font-size:15px;color:#9fb8b1;margin:22px 0 56px}
@@ -78,6 +78,45 @@ h2{font-size:clamp(28px,4vw,38px);margin:72px 0 8px}
  .tabela td:first-child{font-size:19px;padding-top:12px}
 }
 @media print{.video{display:none}.passo{break-inside:avoid}.passo-texto{position:static}}
+/* v2 · acréscimos à apresentação do PEI Escolar. Só os tokens da própria apresentação. */
+.v2-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-top: 72px; }
+.v2-meta h2 { margin-top: 0; }
+.v2-meta-pontos { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.v2-meta-pontos li { background: var(--papel); border-left: 6px solid var(--verde2); border-radius: 10px; padding: 12px 16px; color: var(--suave); }
+.v2-meta-pontos b { color: var(--tinta); }
+
+/* ficha de meta da v1 (fichário, giz e lousa) */
+.v2-ficha { position: relative; display: grid; gap: 16px; background: var(--papel); color: var(--tinta); border-radius: 8px; border-top: 10px solid var(--amarelo); padding: 30px 28px 24px 44px; box-shadow: var(--sombra); max-width: 510px; justify-self: end; width: 100%; }
+.v2-ficha::before { content: ''; position: absolute; left: 8px; top: 10px; bottom: 12px; width: 22px; background: radial-gradient(circle, #17423b 4px, transparent 5px) 0 0 / 20px 32px; }
+.v2-ficha h3 { margin: 0; font-size: 30px; line-height: 1.2; }
+.v2-linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.v2-ficha small { font-size: 15px; color: var(--suave); }
+.v2-cap { font-size: 14px; letter-spacing: 0; text-transform: uppercase; color: var(--verde); }
+.v2-chip { font-size: 14px; font-weight: 700; background: #e2f5eb; color: #116246; border-radius: 6px; padding: 4px 10px; }
+.v2-passos { display: flex; gap: 5px; margin: 8px 0; }
+.v2-passos i { flex: 1; height: 14px; border-radius: 3px; background: #dce6e1; }
+.v2-passos i.v2-cheio { background: #207355; }
+.v2-nota { background: #fff3c6; color: #13231f; padding: 18px; transform: rotate(-1deg); border-radius: 0 0 14px 0; }
+.v2-nota p { margin: 4px 0 0; color: #4f645e; }
+
+.v2-perguntas-lista { display: grid; gap: 12px; }
+.v2-perguntas-lista details { background: var(--papel); border-radius: 14px; box-shadow: var(--sombra); padding: 18px 22px; border-left: 8px solid var(--verde2); }
+.v2-perguntas-lista summary { cursor: pointer; font-weight: 700; font-size: 19px; }
+.v2-perguntas-lista p { margin: 10px 0 0; color: var(--suave); }
+
+.v2-fecho { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-top: 32px; padding: 34px; border-radius: 20px; background: var(--amarelo); color: #123630; }
+.v2-fecho h2 { margin: 0 0 8px; color: #123630; }
+.v2-fecho p { margin: 0; max-width: 560px; }
+.v2-fecho .ctas { margin: 0; }
+.v2-fecho .cta { background: #123630; color: #f5f7f6; }
+.v2-fecho .cta2 { color: #123630; border-color: #123630; }
+
+@media (max-width: 860px) {
+  .v2-meta { grid-template-columns: 1fr; gap: 24px; }
+  .v2-ficha { justify-self: center; padding: 22px 18px 20px 36px; }
+  .v2-ficha h3 { font-size: 24px; }
+  .v2-fecho { padding: 24px; }
+}
 </style>
 </head>
 <body>
@@ -134,6 +173,29 @@ h2{font-size:clamp(28px,4vw,38px);margin:72px 0 8px}
   </svg>
  </div>
 
+<!-- v2: uma meta acompanhada (acréscimo vindo da v1; entra depois de "O caminho de um plano") -->
+<section class="v2-meta" aria-labelledby="v2-meta-titulo">
+ <div class="v2-meta-texto">
+  <h2 id="v2-meta-titulo">Uma meta, do registro ao próximo encontro</h2>
+  <p class="sub">Cada meta tem objetivo, responsável e registro. A equipe vê de relance o que avançou e combina a próxima intervenção; a família acompanha a versão aprovada do plano.</p>
+  <ul class="v2-meta-pontos">
+   <li><b>Coordenação</b> localiza metas vencidas e explica os ajustes pedidos.</li>
+   <li><b>Professor e AEE</b> registram o que funcionou e o que muda no próximo encontro.</li>
+   <li><b>Família</b> lê a versão aprovada e confirma que recebeu o plano.</li>
+  </ul>
+ </div>
+ <article class="v2-ficha" aria-label="Exemplo de meta acompanhada">
+  <div class="v2-linha"><b class="v2-cap">Meta de leitura</b><span class="v2-chip">Em andamento</span></div>
+  <h3>Ler frases curtas com autonomia</h3>
+  <div>
+   <div class="v2-linha"><span>Último registro</span><b>6 de 10</b></div>
+   <div class="v2-passos" aria-hidden="true"><i class="v2-cheio"></i><i class="v2-cheio"></i><i class="v2-cheio"></i><i class="v2-cheio"></i><i class="v2-cheio"></i><i class="v2-cheio"></i><i></i><i></i><i></i><i></i></div>
+   <small>Objetivo de 8 acertos por duas semanas</small>
+  </div>
+  <div class="v2-nota"><b>Próximo encontro · 15 dez</b><p>Repetir a leitura, desta vez sem apoio de imagens.</p></div>
+  <div class="v2-linha"><small>Professora regente</small><small>Exemplo fictício</small></div>
+ </article>
+</section>
  <h2>As telas, uma a uma</h2>
  <p class="sub">Na ordem em que a escola usa: a coordenação abre o dia, o professor elabora, a coordenação valida, a equipe acompanha e a família participa.</p>
  <section class="passo" id="painel">
@@ -206,6 +268,17 @@ h2{font-size:clamp(28px,4vw,38px);margin:72px 0 8px}
   <div class="extra"><b>Tudo registrado</b><span>A auditoria guarda quem mudou o quê e quando.</span></div>
  </div>
 
+<!-- v2: perguntas da escola (acréscimo antes do "Em construção"; textos da própria apresentação e da v1) -->
+<section class="v2-perguntas" aria-labelledby="v2-perguntas-titulo">
+ <h2 id="v2-perguntas-titulo">Perguntas da escola</h2>
+ <p class="sub">O que a direção costuma perguntar antes de um teste.</p>
+ <div class="v2-perguntas-lista">
+  <details open><summary>Os dados dos estudantes ficam protegidos?</summary><p>A parte sensível do plano (avaliação, barreiras e pareceres) fica guardada à parte e só a equipe pedagógica lê. O que cada perfil vê é decidido pelo banco de dados, e a auditoria guarda quem mudou o quê e quando.</p></details>
+  <details><summary>Já dá para usar com estudantes reais?</summary><p>Ainda não. O sistema está em construção. Para usar com estudantes reais, a escola precisa decidir finalidade, prazo de guarda e responsáveis pelos dados (LGPD).</p></details>
+  <details><summary>Como é o teste com a escola?</summary><p>Começa com uma turma fictícia e a equipe que acompanha os planos. O formato do ensaio é combinado com a direção.</p></details>
+  <details><summary>A família precisa instalar alguma coisa?</summary><p>Não. A família entra pelo navegador, também no celular, e vê só o recorte do plano do próprio filho.</p></details>
+ </div>
+</section>
  <section class="fim">
   <h2>Em construção</h2>
   <ul>
@@ -216,6 +289,14 @@ h2{font-size:clamp(28px,4vw,38px);margin:72px 0 8px}
   </ul>
   <span class="prox">Próximo passo: um teste com a escola</span> <a class="cta" href="../demo/">Explorar a demonstração</a>
  </section>
+<!-- v2: chamada final (acréscimo depois do "Em construção") -->
+<section class="v2-fecho" aria-labelledby="v2-fecho-titulo">
+ <div>
+  <h2 id="v2-fecho-titulo">Leve o PEI Escolar para um teste na sua escola</h2>
+  <p>Comece com uma turma fictícia e a equipe que acompanha os planos. Combine o formato do ensaio com a direção.</p>
+ </div>
+ <div class="ctas"><a class="cta2" href="../demo/">Explorar a demonstração</a></div>
+</section>
  <p class="nota">Telas capturadas do sistema em desenvolvimento, com dados fictícios. Nenhum nome ou dado de estudante real aparece neste material.</p>
 </main>
 </body>
